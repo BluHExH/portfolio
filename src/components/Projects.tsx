@@ -10,12 +10,13 @@ const projects = [
     tag: 'built for myself',
   },
   {
-    name: 'Hex-pentest',
-    description: 'Pentest helpers that actually fit Termux. Not a 40MB framework — just modules I use.',
-    language: 'Python',
-    stars: 3,
-    url: 'https://github.com/BluHExH/Hex-pentest',
-    tag: 'Termux',
+    name: 'ffbd-tournaments',
+    description: "Bangladesh Free Fire tournament platform — Phase 1 design system + home. Bilingual EN/BN.",
+    language: 'TypeScript',
+    stars: 0,
+    url: 'https://github.com/BluHExH/ffbd-tournaments',
+    demo: 'https://ffbd-tournaments.vercel.app',
+    tag: 'esports',
   },
   {
     name: 'HEX-Number-to-location',
@@ -159,23 +160,21 @@ export default function Projects() {
         <p className={'section-desc reveal reveal-delay-2' + vis}>
           Hover a card to pause. Some are polished. Some are honest experiments.
         </p>
-      </div>
 
-      <div className={'slider-wrap reveal reveal-delay-2' + vis}>
-        <div className="slider-track">
-          {loop.map((p, idx) => (
-            <ProjectCard key={p.name + '-' + idx} p={p} />
-          ))}
+        <div className="slider-wrap">
+          <div className="slider-track">
+            {loop.map((p, idx) => (
+              <ProjectCard key={p.name + '-' + idx} p={p} />
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="container">
         <div className={'projects-cta reveal reveal-delay-3' + vis}>
           <a
+            className="btn btn-secondary"
             href="https://github.com/BluHExH?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary"
           >
             Full repo list on GitHub →
           </a>

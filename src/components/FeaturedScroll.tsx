@@ -15,13 +15,14 @@ const projects = [
     url: 'https://github.com/BluHExH/LocalVulnAI',
   },
   {
-    name: 'Hex-pentest',
-    tag: 'Termux',
-    language: 'Python',
+    name: 'ffbd-tournaments',
+    tag: 'esports',
+    language: 'TypeScript',
     description:
-      'A phone is a lab if you treat it like one. Hex-pentest is the toolkit I kept reaching for on Termux instead of fighting desktop-only tools.',
-    points: ['Mobile-first modules', 'Less ceremony, more commands', 'Made for practice labs'],
-    url: 'https://github.com/BluHExH/Hex-pentest',
+      "Bangladesh's Free Fire tournament platform — bilingual EN/BN, design system and home page shipped as Phase 1. Built to host real brackets, not mockups.",
+    points: ['Next.js + Tailwind bilingual UI', 'Live at ffbd-tournaments.vercel.app', 'Built for BD Free Fire community'],
+    url: 'https://github.com/BluHExH/ffbd-tournaments',
+    demo: 'https://ffbd-tournaments.vercel.app',
   },
   {
     name: 'knitout-3d-visualizer',
@@ -158,71 +159,64 @@ const css = `
 .pin-step {
   display: flex; align-items: center; gap: 10px; text-align: left;
   padding: 10px 12px; border-radius: 10px; border: 1px solid transparent;
-  color: var(--text-muted); transition: all 0.2s ease;
+  background: transparent; color: var(--text-muted); cursor: pointer;
+  transition: all 0.2s;
 }
-.pin-step:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.pin-step:hover { color: var(--text); background: var(--surface); }
 .pin-step.active {
-  color: var(--text);
-  border-color: rgba(255, 90, 31, 0.35);
-  background: rgba(255, 90, 31, 0.08);
+  color: var(--text); background: var(--surface); border-color: var(--border);
+  box-shadow: var(--shadow-sm);
 }
 .pin-step.done { color: var(--text-secondary); }
 .pin-num {
   font-family: var(--mono); font-size: 11px; font-weight: 600;
   color: var(--accent); min-width: 22px;
 }
-.pin-step-name {
-  font-size: 13px; font-weight: 600; white-space: nowrap;
-  overflow: hidden; text-overflow: ellipsis;
-}
+.pin-step-name { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
 .pin-bar {
-  width: 3px; border-radius: 99px; background: #262628;
-  position: relative; overflow: hidden; min-height: 180px;
+  width: 3px; border-radius: 999px; background: var(--border);
+  position: relative; overflow: hidden; min-height: 100%;
 }
 .pin-bar i {
-  position: absolute; left: 0; top: 0; width: 100%;
-  background: linear-gradient(180deg, #FF5A1F, #FF9A5C);
-  border-radius: 99px; transition: height 0.05s linear;
+  position: absolute; top: 0; left: 0; width: 100%;
+  background: var(--accent); border-radius: 999px;
 }
 .pin-card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-  padding: 32px; box-shadow: var(--shadow); min-height: 340px;
-  display: flex; flex-direction: column; animation: pinIn 0.35s ease;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 32px; box-shadow: var(--shadow-sm);
+  min-height: 340px; display: flex; flex-direction: column;
+  animation: pinIn 0.35s ease;
 }
 @keyframes pinIn {
   from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
+  to { opacity: 1; transform: translateY(0); }
 }
-.pin-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.pin-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .pin-tag {
-  font-size: 12px; font-weight: 600; color: var(--accent);
+  font-size: 11px; font-weight: 700; color: var(--accent);
   background: var(--accent-soft); padding: 4px 10px; border-radius: 999px;
 }
 .pin-lang { font-size: 12px; color: var(--text-muted); font-weight: 500; }
 .pin-name {
-  font-size: clamp(28px, 4vw, 40px); font-weight: 800;
-  letter-spacing: -0.03em; margin: 0 0 14px; color: var(--text);
+  font-size: 28px; font-weight: 800; letter-spacing: -0.03em;
+  margin: 0 0 12px; color: var(--text);
 }
 .pin-desc {
-  font-size: 16px; line-height: 1.7; color: var(--text-secondary);
-  margin: 0 0 18px; max-width: 540px;
+  font-size: 15px; color: var(--text-secondary); line-height: 1.65; margin: 0 0 16px;
 }
 .pin-points {
-  margin: 0 0 24px; padding-left: 18px; color: var(--text-secondary);
-  font-size: 14px; line-height: 1.8;
+  margin: 0 0 20px; padding-left: 18px; color: var(--text-secondary);
+  font-size: 14px; line-height: 1.7; flex: 1;
 }
-.pin-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+.pin-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .pin-count {
-  margin-top: 18px; font-family: var(--mono); font-size: 12px;
-  color: var(--text-muted); letter-spacing: 0.04em;
+  margin: 16px 0 0; font-family: var(--mono); font-size: 11px; color: var(--text-muted);
 }
 @media (max-width: 800px) {
-  .pin-section { height: 420vh; }
   .pin-stage { grid-template-columns: 1fr; }
-  .pin-side { order: 2; }
-  .pin-steps { flex-direction: row; flex-wrap: wrap; }
-  .pin-bar { display: none; }
-  .pin-card { min-height: 300px; padding: 24px; }
-  .pin-step-name { max-width: 120px; }
+  .pin-side { display: none; }
+  .pin-section { height: auto; }
+  .pin-sticky { position: relative; min-height: auto; padding: 48px 0; }
+  .pin-card { min-height: auto; }
 }
 `
