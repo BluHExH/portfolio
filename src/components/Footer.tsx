@@ -1,26 +1,23 @@
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="container footer-inner">
+    <footer className="ft">
+      <div className="container ft-in">
         <a
-          className="footer-giant"
+          className="ft-giant"
           href="https://github.com/BluHExH"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="BluHExH on GitHub"
         >
           BluHExH
         </a>
-        <p className="footer-handle">github.com/BluHExH</p>
-        <p className="footer-quote">Built in public. Fixed in public.</p>
-        <div className="footer-links">
-          <a href="https://github.com/BluHExH" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
+        <p className="ft-tag">Full-stack · Product UI · Security tooling</p>
+        <div className="ft-row">
+          <a href="https://github.com/BluHExH" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:cyber17official.bd@gmail.com">Email</a>
-          <a href="#projects">Projects</a>
+          <a href="#cases">Work</a>
+          <a href="#contact">Hire</a>
         </div>
-        <p className="footer-copy">© {new Date().getFullYear()} · still learning</p>
+        <p className="ft-copy">© {new Date().getFullYear()} · Built to ship</p>
       </div>
       <style>{css}</style>
     </footer>
@@ -28,57 +25,46 @@ export default function Footer() {
 }
 
 const css = `
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 64px 0 40px;
-  background: var(--surface);
+.ft {
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 80px 0 48px;
+  background: linear-gradient(180deg, transparent, rgba(255,90,31,.03));
   overflow: hidden;
+  position: relative;
 }
-.footer-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
+.ft-in {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
 }
-.footer-giant {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: clamp(52px, 13vw, 120px);
-  font-weight: 800;
+.ft-giant {
+  font-size: clamp(48px, 12vw, 120px);
+  font-weight: 900;
   letter-spacing: -0.06em;
-  line-height: 0.9;
-  background: linear-gradient(180deg, #F4F4F2 0%, #F4F4F2 40%, rgba(244,244,242,0.12) 100%);
+  line-height: 0.95;
+  background: linear-gradient(180deg, #F6F6F4 20%, rgba(246,246,244,.15));
   -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   background-clip: text;
-  color: transparent;
-  transition: filter 0.3s ease;
+  transition: opacity .2s;
 }
-.footer-giant:hover {
-  filter: drop-shadow(0 0 36px rgba(255, 90, 31, 0.3));
-}
-.footer-handle {
-  font-family: var(--mono);
+.ft-giant:hover { opacity: .85; }
+.ft-tag {
+  margin-top: 16px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--accent);
+  color: #6A6A68;
+  letter-spacing: 0.04em;
 }
-.footer-quote {
-  font-size: 14px;
-  color: var(--text-muted);
+.ft-row {
+  display: flex; gap: 22px; flex-wrap: wrap; justify-content: center;
+  margin-top: 28px;
 }
-.footer-links {
-  display: flex;
-  gap: 24px;
-  margin: 6px 0 2px;
+.ft-row a {
+  font-size: 14px; font-weight: 600; color: #A5A5A3;
+  transition: color .15s;
 }
-.footer-links a {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-.footer-links a:hover { color: var(--accent); }
-.footer-copy {
-  font-size: 13px;
-  color: var(--text-muted);
+.ft-row a:hover { color: #FF5A1F; }
+.ft-copy {
+  margin-top: 32px;
+  font-size: 12px;
+  color: #4A4A48;
 }
 `
