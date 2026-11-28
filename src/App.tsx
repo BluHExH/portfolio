@@ -1,10 +1,11 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
-import Stats from './components/Stats'
+import Capabilities from './components/Capabilities'
 import Projects from './components/Projects'
 import FeaturedScroll from './components/FeaturedScroll'
 import Skills from './components/Skills'
+import Stats from './components/Stats'
+import About from './components/About'
 import Experience from './components/Experience'
 import Explore from './components/Explore'
 import Contact from './components/Contact'
@@ -16,11 +17,12 @@ function App() {
       <Navbar />
       <main id="main">
         <Hero />
-        <About />
-        <Stats />
+        <Capabilities />
         <Projects />
         <FeaturedScroll />
         <Skills />
+        <Stats />
+        <About />
         <Experience />
         <Explore />
         <Contact />
