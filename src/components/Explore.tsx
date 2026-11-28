@@ -27,46 +27,6 @@ function playTypeSound(ctx: AudioContext) {
   osc.stop(ctx.currentTime + 0.035)
 }
 
-const css = `
-.explore-section { position: relative; height: 280vh; }
-.explore-sticky {
-  position: sticky; top: 0; min-height: 100vh;
-  display: flex; align-items: center;
-  padding: 90px 0 60px; overflow: hidden;
-}
-.explore-inner { position: relative; z-index: 1; width: 100%; max-width: 760px; }
-.explore-terminal {
-  background: #121214;
-  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.4); min-height: 320px;
-}
-.explore-bar {
-  display: flex; align-items: center; gap: 6px; padding: 11px 14px;
-  background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--border);
-}
-.explore-bar .t { width: 10px; height: 10px; border-radius: 50%; }
-.t.red { background: #FF5F57; } .t.yel { background: #FEBC2E; } .t.grn { background: #28C840; }
-.explore-bar-title { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
-.explore-text {
-  margin: 0; padding: 26px 24px 30px; font-family: var(--mono);
-  font-size: clamp(14px, 1.55vw, 16px); line-height: 1.85; color: #DCDCD8;
-  white-space: pre-wrap; word-break: break-word; min-height: 260px;
-}
-.explore-caret {
-  display: inline-block; width: 8px; height: 1.1em; margin-left: 2px;
-  vertical-align: text-bottom; background: #FF5A1F; border-radius: 1px;
-  animation: caretPulse 0.9s ease-in-out infinite;
-}
-@keyframes caretPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
-}
-@media (max-width: 600px) {
-  .explore-section { height: 240vh; }
-  .explore-text { padding: 18px 14px 22px; }
-}
-`
-
 export default function Explore() {
   const sectionRef = useRef<HTMLElement>(null)
   const audioRef = useRef<AudioContext | null>(null)
@@ -84,7 +44,6 @@ export default function Explore() {
       const p = Math.min(1, Math.max(0, scrolled / Math.max(total, 1)))
       const next = Math.floor(p * FULL_TEXT.length)
       setVisibleLen(next)
-
       if (next !== lastLen.current) {
         const growing = next > lastLen.current
         lastLen.current = next
@@ -96,9 +55,7 @@ export default function Explore() {
             const ctx = audioRef.current
             if (ctx.state === 'suspended') ctx.resume()
             playTypeSound(ctx)
-          } catch {
-            /* ignore */
-          }
+          } catch { /* ignore */ }
         }
       }
     }
@@ -110,24 +67,35 @@ export default function Explore() {
   const shown = FULL_TEXT.slice(0, visibleLen)
 
   return (
-    <section id="explore" className="explore-section" ref={sectionRef}>
-      <div className="explore-sticky">
-        <div className="container explore-inner">
-          <div className="explore-terminal">
-            <div className="explore-bar">
-              <span className="t red" />
-              <span className="t yel" />
-              <span className="t grn" />
-              <span className="explore-bar-title">notes / why.txt</span>
+    <section id="explore" className="ex-section" ref={sectionRef}>
+      <div className="ex-sticky">
+        <div className="container ex-inner">
+          <div className="ex-term">
+            <div className="ex-bar">
+              <span className="d r" /><span className="d y" /><span className="d g" />
+              <em>notes / why.txt</em>
             </div>
-            <pre className="explore-text">
+            <pre className="ex-text">
               {shown}
-              <span className="explore-caret" />
+              <span className="ex-caret" />
             </pre>
           </div>
         </div>
       </div>
-      <style>{css}</style>
+      <style>{`
+        .ex-section{position:relative;height:280vh}
+        .ex-sticky{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding:90px 0 60px}
+        .ex-inner{width:100%;max-width:780px}
+        .ex-term{background:rgba(12,12,16,.95);border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.55);min-height:340px;backdrop-filter:blur(16px)}
+        .ex-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06)}
+        .ex-bar .d{width:10px;height:10px;border-radius:50%}
+        .d.r{background:#FF5F57}.d.y{background:#FEBC2E}.d.g{background:#28C840}
+        .ex-bar em{margin-left:10px;font-style:normal;font-family:var(--mono);font-size:12px;color:#7A7A78}
+        .ex-text{margin:0;padding:28px 26px 32px;font-family:var(--mono);font-size:clamp(14px,1.55vw,16px);line-height:1.85;color:#DCDCD8;white-space:pre-wrap;word-break:break-word;min-height:270px}
+        .ex-caret{display:inline-block;width:8px;height:1.1em;margin-left:2px;vertical-align:text-bottom;background:#FF5A1F;border-radius:1px;animation:cp 0.9s ease-in-out infinite}
+        @keyframes cp{0%,100%{opacity:1}50%{opacity:.2}}
+        @media (max-width:600px){.ex-section{height:240vh}.ex-text{padding:18px 16px 22px}}
+      `}</style>
     </section>
   )
 }

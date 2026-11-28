@@ -81,7 +81,7 @@ export default function FeaturedScroll() {
           <div className="pin-stage">
             <div className="pin-side">
               <p className="pin-label">Featured</p>
-              <div className wh="pin-steps">
+              <div className="pin-steps">
                 {projects.map((item, i) => (
                   <button
                     key={item.name}
@@ -136,7 +136,7 @@ const css = `
 .pin-inner{width:100%}
 .pin-stage{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:stretch}
 .pin-side{position:relative;padding-right:20px}
-.pin-label{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform: intercase;color:#FF5A1F;margin-bottom:18px}
+.pin-label{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#FF5A1F;margin-bottom:18px}
 .pin-steps{display:flex;flex-direction:column;gap:6px}
 .pin-step{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-align:left;color:#6A6A68;transition:background .2s,color .2s}
 .pin-step.active{background:rgba(255,90,31,.1);color:#F6F6F4}
