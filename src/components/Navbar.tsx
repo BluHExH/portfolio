@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
 const links = [
-  { href: '#about', label: 'About' },
+  { href: '#work', label: 'Capability' },
   { href: '#projects', label: 'Projects' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#explore', label: 'Explore' },
+  { href: '#skills', label: 'Stack' },
+  { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -31,15 +31,13 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <a className="hf-nav-cta mobile-only" href="#contact" onClick={() => setOpen(false)}>
+            Hire me
+          </a>
         </nav>
         <div className="hf-nav-right">
-          <a
-            className="hf-nav-cta"
-            href="https://github.com/BluHExH"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
+          <a className="hf-nav-cta desktop-only" href="#contact">
+            Hire me
           </a>
           <button
             className={'hf-burg' + (open ? ' open' : '')}
@@ -60,39 +58,54 @@ export default function Navbar() {
 const navCss = `
 .hf-nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  background: rgba(11,11,12,0.7);
-  backdrop-filter: blur(14px);
+  background: rgba(7,7,8,0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid transparent;
-  transition: background .2s, border-color .2s;
+  transition: background .25s, border-color .25s, box-shadow .25s;
 }
-.hf-nav.on { background: rgba(11,11,12,0.92); border-bottom-color: #262628; }
-.hf-nav-in { height: 64px; display: flex; align-items: center; justify-content: space-between; }
-.hf-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; z-index: 2; color: #F4F4F2; }
+.hf-nav.on {
+  background: rgba(7,7,8,0.88);
+  border-bottom-color: rgba(255,255,255,0.06);
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+}
+.hf-nav-in { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+.hf-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; z-index: 2; color: #F5F5F3; letter-spacing: -0.02em; }
 .hf-logo-mark {
-  width: 28px; height: 28px; display: grid; place-items: center;
-  background: #FF5A1F; color: #fff; border-radius: 8px; font-size: 13px;
+  width: 30px; height: 30px; display: grid; place-items: center;
+  background: linear-gradient(135deg,#FF5A1F,#FF8A4C); color: #fff; border-radius: 9px; font-size: 13px;
+  box-shadow: 0 4px 14px rgba(255,90,31,.35);
 }
-.hf-links { display: flex; gap: 22px; }
-.hf-links a { font-size: 14px; font-weight: 500; color: #A1A1A0; }
-.hf-links a:hover { color: #F4F4F2; }
+.hf-links { display: flex; gap: 26px; align-items: center; }
+.hf-links a { font-size: 14px; font-weight: 500; color: #A8A8A6; transition: color .15s; }
+.hf-links a:hover { color: #F5F5F3; }
 .hf-nav-right { display: flex; align-items: center; gap: 10px; }
-.hf-nav-cta { background: #FF5A1F; color: #fff; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 8px; }
-.hf-nav-cta:hover { background: #FF6D38; }
-.hf-burg { display: none; flex-direction: column; gap: 5px; width: 28px; padding: 4px; }
-.hf-burg span { display: block; height: 2px; background: #F4F4F2; border-radius: 1px; transition: .2s; }
-.hf-burg.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hf-nav-cta {
+  background: linear-gradient(135deg,#FF5A1F,#FF7A3D); color: #fff !important;
+  font-size: 13.5px; font-weight: 700; padding: 9px 18px; border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(255,90,31,.3);
+  transition: transform .15s, box-shadow .15s;
+}
+.hf-nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255,90,31,.4); }
+.mobile-only { display: none !important; }
+.hf-burg { display: none; width: 40px; height: 40px; position: relative; z-index: 2; }
+.hf-burg span {
+  display: block; width: 20px; height: 2px; background: #F5F5F3; margin: 5px auto;
+  transition: transform .2s, opacity .2s; border-radius: 2px;
+}
+.hf-burg.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .hf-burg.open span:nth-child(2) { opacity: 0; }
-.hf-burg.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
-@media (max-width: 900px) {
-  .hf-burg { display: flex; }
-  .hf-nav-cta { display: none; }
+.hf-burg.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 800px) {
   .hf-links {
-    position: fixed; left: 0; right: 0; top: 64px; bottom: 0;
-    background: #0B0B0C; flex-direction: column; align-items: center;
-    justify-content: flex-start; padding-top: 40px; gap: 22px;
-    opacity: 0; pointer-events: none; transition: opacity .2s;
+    position: fixed; inset: 0; background: rgba(7,7,8,.97);
+    flex-direction: column; justify-content: center; gap: 28px;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
   }
   .hf-links.open { opacity: 1; pointer-events: auto; }
-  .hf-links a { font-size: 18px; }
+  .hf-links a { font-size: 22px; font-weight: 600; color: #F5F5F3; }
+  .desktop-only { display: none !important; }
+  .mobile-only { display: inline-flex !important; margin-top: 12px; }
+  .hf-burg { display: block; }
 }
 `
