@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react'
 
 const words = [
-  'production web apps',
-  'tournament platforms',
+  'production platforms',
+  'tournament systems',
   'design systems',
-  'security tooling',
-  'things that ship',
+  'full-stack products',
+  'interfaces that scale',
+]
+
+const metrics = [
+  { n: '78+', l: 'Public repos' },
+  { n: '12+', l: 'Shipped products' },
+  { n: 'EN/BN', l: 'Bilingual UX' },
+  { n: '24h', l: 'Avg. response' },
 ]
 
 export default function Hero() {
@@ -19,7 +26,7 @@ export default function Hero() {
       if (!del) {
         const next = full.slice(0, text.length + 1)
         setText(next)
-        if (next === full) setTimeout(() => setDel(true), 1600)
+        if (next === full) setTimeout(() => setDel(true), 1500)
       } else {
         const next = full.slice(0, text.length - 1)
         setText(next)
@@ -28,157 +35,209 @@ export default function Hero() {
           setI((x) => (x + 1) % words.length)
         }
       }
-    }, del ? 32 : 62)
+    }, del ? 28 : 55)
     return () => clearTimeout(t)
   }, [text, del, i])
 
   return (
-    <section className="hf-hero">
-      <div className="hf-bg" />
-      <div className="hf-orb hf-orb-1" />
-      <div className="hf-orb hf-orb-2" />
-      <div className="hf-orb hf-orb-3" />
+    <section className="hx">
+      <div className="hx-bg" />
+      <div className="hx-grid" />
+      <div className="hx-glow hx-g1" />
+      <div className="hx-glow hx-g2" />
+      <div className="hx-glow hx-g3" />
 
-      <div className="hf-float hf-left">
-        <div className="hf-win">
-          <div className="hf-win-bar">
-            <span className="t red" />
-            <span className="t yel" />
-            <span className="t grn" />
-            <span className="hf-win-name">deploy.log</span>
+      <div className="container hx-shell">
+        <div className="hx-left">
+          <div className="hx-status">
+            <i />
+            <span>Open for client projects · Remote</span>
+            <em>BD timezone</em>
           </div>
-          <pre className="hf-win-code">{`$ vercel --prod
-✓ Built in 14.2s
-✓ Edge functions ready
-✓ Live · 42 regions`}</pre>
-        </div>
-      </div>
 
-      <div className="hf-float hf-right">
-        <div className="hf-win">
-          <div className="hf-win-bar">
-            <span className="t red" />
-            <span className="t yel" />
-            <span className="t grn" />
-            <span className="hf-win-name">stack.ts</span>
+          <h1 className="hx-title">
+            I engineer
+            <br />
+            <span className="hx-grad">
+              {text}
+              <b className="hx-cur">|</b>
+            </span>
+          </h1>
+
+          <p className="hx-lead">
+            BluHExH builds production web systems — tournament platforms, multi-surface dashboards,
+            design systems, and security tooling. Architecture, motion, and delivery under one roof.
+          </p>
+
+          <div className="hx-cta">
+            <a className="hx-btn hx-btn-p" href="#work">
+              Explore capability
+              <span>→</span>
+            </a>
+            <a className="hx-btn hx-btn-g" href="#cases">
+              Case studies
+            </a>
+            <a className="hx-btn hx-btn-g" href="#contact">
+              Book a call
+            </a>
           </div>
-          <pre className="hf-win-code">{`const stack = {
-  ui: "Next · React · motion",
-  api: "Node · serverless",
-  data: "Postgres · edge",
-  ship: "Vercel · CI",
-}`}</pre>
+
+          <div className="hx-metrics">
+            {metrics.map((m) => (
+              <div key={m.l} className="hx-m">
+                <strong>{m.n}</strong>
+                <span>{m.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hx-right">
+          <div className="hx-panel hx-panel-main">
+            <div className="hx-panel-bar">
+              <span className="d r" />
+              <span className="d y" />
+              <span className="d g" />
+              <em>platform · overview</em>
+              <i className="hx-live">LIVE</i>
+            </div>
+            <div className="hx-dash">
+              <div className="hx-dash-row">
+                <div className="hx-kpi">
+                  <span>Active events</span>
+                  <b>24</b>
+                  <small className="up">+18% wk</small>
+                </div>
+                <div className="hx-kpi">
+                  <span>Registrations</span>
+                  <b>3.2k</b>
+                  <small className="up">+9%</small>
+                </div>
+                <div className="hx-kpi">
+                  <span>Latency</span>
+                  <b>42ms</b>
+                  <small>p95</small>
+                </div>
+              </div>
+              <div className="hx-chart">
+                {[40, 55, 48, 70, 62, 78, 66, 88, 72, 90, 84, 96].map((h, idx) => (
+                  <span key={idx} style={{ height: h + '%' }} />
+                ))}
+              </div>
+              <div className="hx-table">
+                <div className="hx-tr head">
+                  <span>Module</span>
+                  <span>Status</span>
+                  <span>Region</span>
+                </div>
+                {[
+                  ['Bracket engine', 'Healthy', 'sin1'],
+                  ['Payments', 'Healthy', 'iad1'],
+                  ['Realtime feed', 'Degraded', 'hnd1'],
+                  ['i18n EN/BN', 'Healthy', 'edge'],
+                ].map((row) => (
+                  <div className="hx-tr" key={row[0]}>
+                    <span>{row[0]}</span>
+                    <span className={row[1] === 'Healthy' ? 'ok' : 'warn'}>{row[1]}</span>
+                    <span className="mono">{row[2]}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="hx-float-card hx-fc1">
+            <span className="hx-fc-label">Deploy</span>
+            <code>vercel --prod ✓</code>
+            <em>14.2s · 42 regions</em>
+          </div>
+          <div className="hx-float-card hx-fc2">
+            <span className="hx-fc-label">Stack</span>
+            <div className="hx-chips">
+              <i>Next</i>
+              <i>TS</i>
+              <i>Edge</i>
+              <i>Postgres</i>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="hf-score">
-        <div className="hf-score-top">
-          <span className="hf-pulse" />
-          <span>shipping velocity</span>
-        </div>
-        <div className="hf-score-mid">
-          <span className="hf-score-n">78+</span>
-          <span className="hf-score-pill">repos</span>
-        </div>
-        <div className="hf-score-bar">
-          <i />
-        </div>
-        <p className="hf-score-note">Full-stack products, not just demos — from idea to production.</p>
-      </div>
-
-      <div className="hf-center">
-        <div className="hf-badge">
-          <span className="hf-badge-dot" />
-          Available for client work · Bangladesh
-        </div>
-        <h1 className="hf-h1">
-          I build
-          <br />
-          <span className="hf-orange">
-            {text}
-            <span className="hf-cursor">|</span>
-          </span>
-        </h1>
-        <p className="hf-sub">
-          BluHExH — full-stack engineer shipping complex web products, bilingual platforms,
-          and production UI systems. Clean architecture. Obsessive polish. Real deployments.
-        </p>
-        <div className="hf-btns">
-          <a className="hf-btn-primary" href="#work">
-            View capability
-          </a>
-          <a className="hf-btn-ghost" href="#projects">
-            See projects
-          </a>
-          <a className="hf-btn-ghost" href="#contact">
-            Hire me
-          </a>
-        </div>
-        <div className="hf-trust">
-          <span>Next.js / React</span>
-          <span>TypeScript</span>
-          <span>Design systems</span>
-          <span>Vercel · Edge</span>
-        </div>
-      </div>
-
-      <div className="hf-scroll">
-        <span />
-      </div>
-
-      <style>{heroCss}</style>
+      <style>{css}</style>
     </section>
   )
 }
 
-const heroCss = `
-.hf-hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 24px 100px;overflow:hidden}
-.hf-bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 50% -15%,rgba(255,90,31,.14),transparent 58%),#070708;z-index:0}
-.hf-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:1}
-.hf-orb-1{width:420px;height:420px;background:rgba(255,90,31,.18);top:-80px;right:10%;animation:orbA 12s ease-in-out infinite}
-.hf-orb-2{width:320px;height:320px;background:rgba(167,139,250,.12);bottom:10%;left:5%;animation:orbB 14s ease-in-out infinite}
-.hf-orb-3{width:240px;height:240px;background:rgba(34,211,238,.08);top:40%;left:40%;animation:orbA 16s ease-in-out infinite reverse}
-@keyframes orbA{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
-@keyframes orbB{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,25px)}}
-.hf-center{position:relative;z-index:5;max-width:680px;text-align:left;margin:0 auto}
-.hf-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#C8C8C6;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:6px 14px;border-radius:999px;margin-bottom:22px;backdrop-filter:blur(8px)}
-.hf-badge-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:livePulse 2s infinite}
-@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.hf-h1{font-family:Inter,system-ui,sans-serif;font-size:clamp(42px,7vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1.04;color:#F5F5F3;margin:0 0 22px}
-.hf-orange{background:linear-gradient(135deg,#FF5A1F,#FF9A5C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline;min-width:2ch}
-.hf-cursor{display:inline-block;color:#FF5A1F;-webkit-text-fill-color:#FF5A1F;font-weight:400;margin-left:2px;animation:hfBlink 1s step-end infinite}
-@keyframes hfBlink{50%{opacity:0}}
-.hf-sub{font-size:17.5px;line-height:1.75;color:#A8A8A6;max-width:520px;margin:0 0 30px}
-.hf-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.hf-btn-primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FF5A1F,#FF7A3D);color:#fff;font-weight:600;font-size:15px;padding:14px 24px;border-radius:12px;box-shadow:0 8px 28px rgba(255,90,31,.4),inset 0 1px 0 rgba(255,255,255,.15);transition:transform .2s,box-shadow .2s}
-.hf-btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,90,31,.45)}
-.hf-btn-ghost{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.03);color:#F5F5F3;font-weight:600;font-size:15px;padding:14px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);transition:border-color .15s,transform .15s,background .15s}
-.hf-btn-ghost:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px);background:rgba(255,255,255,.05)}
-.hf-trust{display:flex;flex-wrap:wrap;gap:8px}
-.hf-trust span{font-size:12px;font-weight:600;color:#8A8A88;font-family:var(--mono),ui-monospace,monospace;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02)}
-.hf-float{position:absolute;z-index:3;pointer-events:none}
-.hf-left{left:max(12px,calc(50% - 580px));top:15%;animation:hfFloat 5.5s ease-in-out infinite}
-.hf-right{right:max(12px,calc(50% - 560px));top:26%;animation:hfFloat 6.5s ease-in-out infinite reverse}
-@keyframes hfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.hf-win{width:250px;background:rgba(16,16,20,.88);border-radius:14px;box-shadow:0 32px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);overflow:hidden;text-align:left;backdrop-filter:blur(16px)}
-.hf-win-bar{display:flex;align-items:center;gap:6px;padding:11px 13px;background:rgba(28,28,34,.95);border-bottom:1px solid rgba(255,255,255,.06)}
-.hf-win-bar .t{width:10px;height:10px;border-radius:50%}
-.t.red{background:#FF5F57}.t.yel{background:#FEBC2E}.t.grn{background:#28C840}
-.hf-win-name{margin-left:8px;font-size:11px;color:#8A8A8A;font-family:"JetBrains Mono",ui-monospace,monospace}
-.hf-win-code{margin:0;padding:15px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11.5px;line-height:1.75;color:#C8C8C8;white-space:pre-wrap}
-.hf-score{position:absolute;z-index:3;left:max(12px,calc(50% - 540px));bottom:12%;width:230px;background:rgba(18,18,22,.9);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;box-shadow:0 24px 55px rgba(0,0,0,.55);text-align:left;animation:hfFloat 7s ease-in-out infinite;backdrop-filter:blur(16px)}
-.hf-score-top{display:flex;align-items:center;gap:8px;font-size:11px;color:#8A8A8A;margin-bottom:8px;font-family:"JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em}
-.hf-pulse{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:livePulse 2s infinite}
-.hf-score-mid{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.hf-score-n{font-size:36px;font-weight:800;letter-spacing:-.04em;color:#F5F5F3}
-.hf-score-pill{font-size:11px;font-weight:700;color:#4ADE80;background:rgba(74,222,128,.12);padding:3px 9px;border-radius:999px}
-.hf-score-bar{height:5px;background:#262628;border-radius:99px;overflow:hidden;margin-bottom:12px}
-.hf-score-bar i{display:block;width:82%;height:100%;background:linear-gradient(90deg,#FF5A1F,#FF9A5C);border-radius:99px}
-.hf-score-note{font-size:11.5px;line-height:1.5;color:#6E6E6C;margin:0}
-.hf-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:5}
-.hf-scroll span{display:block;width:22px;height:34px;border:2px solid rgba(255,255,255,.12);border-radius:12px;position:relative}
-.hf-scroll span::after{content:"";position:absolute;top:6px;left:50%;width:3px;height:8px;margin-left:-1.5px;background:#FF5A1F;border-radius:2px;animation:hfScroll 1.6s ease-in-out infinite}
-@keyframes hfScroll{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
-@media (max-width:1100px){.hf-float,.hf-score{display:none}}
-@media (max-width:600px){.hf-h1{font-size:clamp(36px,10vw,48px)}.hf-btns{flex-direction:column;align-items:stretch}.hf-btn-primary,.hf-btn-ghost{justify-content:center}}
+const css = `
+.hx{position:relative;min-height:100vh;padding:110px 0 70px;overflow:hidden;display:flex;align-items:center}
+.hx-bg{position:absolute;inset:0;background:#050506;z-index:0}
+.hx-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 20%,transparent 75%)}
+.hx-glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.hx-g1{width:520px;height:520px;background:rgba(255,90,31,.2);top:-120px;right:5%}
+.hx-g2{width:380px;height:380px;background:rgba(124,58,237,.14);bottom:0;left:-60px}
+.hx-g3{width:280px;height:280px;background:rgba(34,211,238,.08);top:40%;left:40%}
+.hx-shell{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hx-status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12px;color:#B8B8B6;margin-bottom:22px}
+.hx-status i{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.5);animation:pulse 2s infinite}
+.hx-status em{font-style:normal;color:#6E6E6C;margin-left:4px;padding-left:10px;border-left:1px solid rgba(255,255,255,.1)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hx-title{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:0 0 18px;color:#F7F7F5}
+.hx-grad{background:linear-gradient(120deg,#FF5A1F 0%,#FF9A5C 45%,#C4B5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hx-cur{display:inline-block;color:#FF5A1F;-webkit-text-fill-color:#FF5A1F;font-weight:400;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hx-lead{font-size:16.5px;line-height:1.75;color:#A3A3A1;max-width:500px;margin:0 0 26px}
+.hx-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.hx-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:650;font-size:14.5px;transition:transform .2s,box-shadow .2s,background .15s,border-color .15s}
+.hx-btn-p{background:linear-gradient(135deg,#FF5A1F,#FF7A3D);color:#fff;box-shadow:0 10px 30px rgba(255,90,31,.4),inset 0 1px 0 rgba(255,255,255,.18)}
+.hx-btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,90,31,.5)}
+.hx-btn-g{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);color:#F0F0EE}
+.hx-btn-g:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px);background:rgba(255,255,255,.05)}
+.hx-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px}
+.hx-m{padding:12px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.hx-m strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;color:#F5F5F3;margin-bottom:2px}
+.hx-m span{font-size:11px;color:#6E6E6C}
+.hx-right{position:relative;min-height:480px}
+.hx-panel{border-radius:18px;background:rgba(14,14,18,.92);border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04);overflow:hidden;backdrop-filter:blur(20px)}
+.hx-panel-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06)}
+.hx-panel-bar .d{width:10px;height:10px;border-radius:50%}
+.d.r{background:#FF5F57}.d.y{background:#FEBC2E}.d.g{background:#28C840}
+.hx-panel-bar em{font-style:normal;font-size:11px;color:#7A7A78;margin-left:8px;font-family:var(--mono)}
+.hx-live{margin-left:auto;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.08em;color:#4ADE80;background:rgba(74,222,128,.12);padding:3px 8px;border-radius:6px}
+.hx-dash{padding:16px}
+.hx-dash-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.hx-kpi{padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05)}
+.hx-kpi span{display:block;font-size:11px;color:#7A7A78;margin-bottom:4px}
+.hx-kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:#F5F5F3}
+.hx-kpi small{font-size:11px;color:#6E6E6C}
+.hx-kpi small.up{color:#4ADE80}
+.hx-chart{display:flex;align-items:flex-end;gap:6px;height:90px;padding:10px 4px 4px;margin-bottom:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,90,31,.06),transparent);border:1px solid rgba(255,255,255,.04)}
+.hx-chart span{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#FF8A4C,#FF5A1F);opacity:.85;min-height:8px}
+.hx-table{border-radius:12px;border:1px solid rgba(255,255,255,.05);overflow:hidden}
+.hx-tr{display:grid;grid-template-columns:1.4fr 1fr .7fr;gap:8px;padding:9px 12px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04);color:#C8C8C6}
+.hx-tr:last-child{border-bottom:none}
+.hx-tr.head{background:rgba(255,255,255,.03);color:#7A7A78;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.hx-tr .ok{color:#4ADE80}
+.hx-tr .warn{color:#FBBF24}
+.hx-tr .mono{font-family:var(--mono);color:#8A8A88}
+.hx-float-card{position:absolute;padding:12px 14px;border-radius:14px;background:rgba(16,16,20,.92);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(12px);animation:floaty 6s ease-in-out infinite}
+.hx-fc1{right:-8px;top:18px;animation-delay:-1s}
+.hx-fc2{left:-12px;bottom:30px;animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hx-fc-label{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#FF5A1F;margin-bottom:6px}
+.hx-float-card code{display:block;font-family:var(--mono);font-size:12px;color:#E8E8E6;margin-bottom:4px}
+.hx-float-card em{font-style:normal;font-size:11px;color:#6E6E6C}
+.hx-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hx-chips i{font-style:normal;font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#C8C8C6}
+@media (max-width:980px){
+  .hx-shell{grid-template-columns:1fr;gap:32px}
+  .hx-right{min-height:auto}
+  .hx-float-card{display:none}
+  .hx-metrics{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .hx{padding:100px 0 50px}
+  .hx-dash-row{grid-template-columns:1fr}
+  .hx-cta{flex-direction:column}
+  .hx-btn{justify-content:center}
+}
 `
