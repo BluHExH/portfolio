@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Marquee from './components/Marquee'
 import Capabilities from './components/Capabilities'
 import Projects from './components/Projects'
 import FeaturedScroll from './components/FeaturedScroll'
@@ -17,6 +18,7 @@ function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Marquee />
         <Capabilities />
         <Projects />
         <FeaturedScroll />
